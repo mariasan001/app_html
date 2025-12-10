@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Consulta de Pensiones GLINK</title>
+
+  <!-- Hoja de estilos general para la página -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Título principal de la vista -->
+  <h1>Consulta de Pensiones GLINK</h1>
+
+  <!-- Formulario donde el usuario captura los datos para buscar -->
+  <form id="pensionesForm">
+    <div>
+      <label for="neyemp">Clave SP (neyemp)</label>
+      <!-- Campo para la clave del servidor público -->
+      <input type="text" id="neyemp" name="neyemp" required />
+    </div>
+
+    <div>
+      <label for="negomn">Nombre (negomn)</label>
+      <!-- Campo para el nombre del servidor público -->
+      <input type="text" id="negomn" name="negomn" required />
+    </div>
+
+    <div>
+      <label for="rfc">RFC</label>
+      <!-- Campo para el RFC -->
+      <input type="text" id="rfc" name="rfc" required />
+    </div>
+
+    <!-- Botón que dispara la consulta (submit del formulario) -->
+    <button type="submit">Consultar pensiones</button>
+  </form>
+
+  <!-- Sección donde mostramos el resultado de la consulta -->
+  <section id="resultado">
+    <h2>Resultados</h2>
+
+    <!-- Aquí se muestran mensajes de estado (cargando, error, etc.) -->
+    <div id="estado"></div>
+
+    <!-- Tabla donde se pintan las pensiones que regresa la API -->
+    <table id="tablaPensiones">
+      <thead>
+        <tr>
+          <th>Clave SP</th>
+          <th>Nombre SP</th>
+          <th>Nombre pensión</th>
+          <th>Tipo</th>
+          <th>Porcentaje</th>
+          <th>Importe</th>
+          <th>Referencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Las filas se generan dinámicamente desde JS en renderPensiones() -->
+      </tbody>
+    </table>
+  </section>
+
+  <!--
+    Orden importante:
+    1) Types: definimos el shape de Pension y el mapper.
+    2) API: funciones que hablan con el backend.
+    3) UI: funciones que pintan en el DOM.
+    4) main.js: conecta el formulario con la API y la UI.
+  -->
+
+  <script src="./js/types/pensionType.js"></script>
+  <!-- OJO: aquí corregido a /api/, no /types/ -->
+  <script src="./js/api/pensionesApi.js"></script>
+  <script src="./js/ui/pensionesUI.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
